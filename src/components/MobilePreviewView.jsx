@@ -57,9 +57,16 @@ export default function MobilePreviewView({ questions = [] }) {
     });
   };
 
-  const handleBackToSim = () => {
+  const handleNextQuestion = () => {
     setQIndex((prev) => prev + 1);
     setLastResult(null);
+  };
+
+  const handleResetSim = () => {
+    setQIndex(0);
+    setScore(0);
+    setLastResult(null);
+    setStep("join");
   };
 
   if (step === "join") {
@@ -68,7 +75,7 @@ export default function MobilePreviewView({ questions = [] }) {
         <div className="phone-frame">
           <div className="phone-top">
             <span>EduQuest</span>
-            <span>Mobile</span>
+            <span>Mobile Preview</span>
           </div>
 
           <div className="join-hero">
@@ -122,7 +129,8 @@ export default function MobilePreviewView({ questions = [] }) {
       <div className="phone-frame">
         <div className="phone-top">
           <span>
-            Soal {(qIndex % quizDeck.length) + 1} / {quizDeck.length}
+            Soal {(qIndex % quizDeck.length) + 1} / {quizDeck.length} · Room{" "}
+            {roomCode}
           </span>
           <span>
             {playerName || "Peserta"} · {score} poin
@@ -153,6 +161,14 @@ export default function MobilePreviewView({ questions = [] }) {
         <p className="phone-hint">
           Ketuk satu jawaban. Jawaban tercepat yang benar dapat poin lebih besar.
         </p>
+
+        <button
+          type="button"
+          className="btn-dark-ghost full-w"
+          onClick={handleResetSim}
+        >
+          Ganti room / nama
+        </button>
       </div>
 
       <div className="phone-frame result-phone">
@@ -201,7 +217,7 @@ export default function MobilePreviewView({ questions = [] }) {
         <button
           type="button"
           className="btn-dark-ghost full-w"
-          onClick={handleBackToSim}
+          onClick={handleNextQuestion}
         >
           Soal berikutnya (simulasi)
         </button>
