@@ -151,7 +151,8 @@ export default function MobilePreviewView({ questions = [] }) {
         </div>
 
         <p className="phone-hint">
-          Ketuk satu jawaban. Jawaban tercepat yang benar dapat poin lebih besar.
+          Ketuk satu jawaban. Jawaban tercepat yang benar dapat poin lebih
+          besar.
         </p>
       </div>
 
@@ -170,15 +171,15 @@ export default function MobilePreviewView({ questions = [] }) {
             {!lastResult
               ? "Siap menjawab"
               : lastResult.isRight
-              ? "Benar!"
-              : "Belum tepat"}
+                ? "Benar!"
+                : "Belum tepat"}
           </strong>
           <small>
             {!lastResult
               ? "Pilih salah satu opsi di sebelah kiri"
               : lastResult.isRight
-              ? `+${lastResult.earned} poin · jawaban tersimpan`
-              : `Kunci jawaban: ${currentQ.answer}`}
+                ? `+${lastResult.earned} poin · jawaban tersimpan`
+                : `Kunci jawaban: ${currentQ.answer}`}
           </small>
         </div>
 
