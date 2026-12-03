@@ -1445,3 +1445,232 @@
   gap: 8px;
   margin-bottom: 14px;
 }
+/* ========== RESPONSIF TAMPILAN HP ========== */
+@media (max-width: 900px) {
+  .guru-grid,
+  .grid-arena-body,
+  .smartboard-login-grid,
+  .smartboard-main-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mobile-stage {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 390px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .layout {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    padding: 14px 16px;
+    border-right: none;
+    border-bottom: 1px solid #e2e8f0;
+    gap: 12px;
+  }
+
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+
+  .sidebar-drawer:not(.open) {
+    display: none;
+  }
+
+  .main-content {
+    padding: 16px 14px 28px;
+  }
+
+  .topbar {
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .topbar h1 {
+    font-size: 18px;
+  }
+
+  .hero-arena {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 16px;
+  }
+
+  .hero-tiles {
+    grid-template-columns: repeat(4, 42px);
+    gap: 6px;
+  }
+
+  .tile {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    font-size: 13px;
+  }
+
+  .mini-stats,
+  .bottom-split,
+  .form-grid-3,
+  .filter-bar {
+    grid-template-columns: 1fr;
+  }
+
+  .sawah-board {
+    gap: 6px;
+    padding: 8px;
+  }
+
+  .sawah-cell {
+    min-height: 54px;
+    padding: 4px 2px;
+  }
+
+  .cell-main {
+    font-size: 11px;
+  }
+
+  .q-modal-opts,
+  .phone-choices {
+    grid-template-columns: 1fr;
+  }
+
+  .sb-session-card {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+/* ========== PERAPIAN TAMPILAN DI HP ========== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+@media (max-width: 900px) {
+  .guru-grid,
+  .grid-arena-body,
+  .smartboard-login-grid,
+  .smartboard-main-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mobile-stage {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 390px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .layout {
+    flex-direction: column;
+    overflow-x: hidden;
+  }
+
+  .sidebar {
+    width: 100%;
+    padding: 12px 14px;
+    border-right: none;
+    border-bottom: 1px solid #e2e8f0;
+    gap: 10px;
+  }
+
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+
+  .sidebar-drawer:not(.open) {
+    display: none;
+  }
+
+  .main-content {
+    width: 100%;
+    padding: 14px 12px 28px;
+  }
+
+  .topbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .topbar h1 {
+    font-size: 18px;
+    line-height: 1.25;
+  }
+
+  .topbar p {
+    font-size: 12.5px;
+  }
+
+  .hero-arena {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 16px;
+  }
+
+  .hero-tiles {
+    grid-template-columns: repeat(4, 42px);
+    gap: 6px;
+  }
+
+  .tile {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    font-size: 13px;
+  }
+
+  .mini-stats,
+  .bottom-split,
+  .form-grid-3,
+  .filter-bar {
+    grid-template-columns: 1fr;
+  }
+
+  .section-header,
+  .card-head-row,
+  .mode-row,
+  .sb-session-card {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .toolbar-actions,
+  .actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .sawah-board {
+    gap: 6px;
+    padding: 8px;
+  }
+
+  .sawah-cell {
+    min-height: 52px;
+    padding: 4px 2px;
+  }
+
+  .cell-main {
+    font-size: 10.5px;
+  }
+
+  .q-modal-opts,
+  .phone-choices {
+    grid-template-columns: 1fr;
+  }
+}

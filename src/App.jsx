@@ -3,6 +3,10 @@ import Sidebar from "./components/Sidebar";
 import AuthView from "./components/AuthView";
 import DashboardView from "./components/DashboardView";
 import BankSoalView from "./components/BankSoalView";
+import SesiGameView from "./components/SesiGameView";
+import KelasSiswaView from "./components/KelasSiswaView";
+import LaporanView from "./components/LaporanView";
+import PengaturanView from "./components/PengaturanView";
 import TambahSoalForm from "./components/TambahSoalForm";
 import SmartboardView from "./components/SmartboardView";
 import TerritoryGridView from "./components/TerritoryGridView";
@@ -16,13 +20,6 @@ import "./index.css";
 import "./App.css";
 
 const STORAGE_KEY = "eduquest_gameedu_v1";
-
-const members = [
-  { id: 1, name: "Varenza Andre Saputra", nim: "2455202073" },
-  { id: 2, name: "Ilham Alfiando", nim: "2455202032" },
-  { id: 3, name: "Dendi Perdiansah", nim: "2455202020" },
-  { id: 4, name: "Apri Yansyah", nim: "2455202010" },
-];
 
 export default function App() {
   const [currentUser, setCurrentUser] = useState(null);
@@ -162,19 +159,40 @@ export default function App() {
         )}
 
         {activeMenu === "sesi-game" && (
-          <SmartboardView
-            sessions={sessions}
-            history={sessionHistory}
-            activeClass={activeClass}
-            onOpenGame={() => setActiveMenu("territory-grid")}
+          <SesiGameView
+            defaultGrade={activeClass.name}
+            onOpenSmartboard={() => setActiveMenu("smartboard")}
+            onBackToBankSoal={() => setActiveMenu("bank-soal")}
+          />
+        )}
+
+        {activeMenu === "kelas-siswa" && (
+          <KelasSiswaView defaultClassName={activeClass.name} />
+        )}
+
+        {activeMenu === "laporan" && (
+          <LaporanView defaultClass={activeClass.name} />
+        )}
+
+        {activeMenu === "pengaturan" && (
+          <PengaturanView
+            currentUser={currentUser}
+            onUpdateProfile={(updated) => {
+              setCurrentUser((prev) =>
+                prev ? { ...prev, name: updated.name, email: updated.email } : prev
+              );
+              showNotice("Profil guru berhasil disimpan.");
+            }}
           />
         )}
 
         {activeMenu === "smartboard" && (
           <SmartboardView
+            currentUser={currentUser}
             sessions={sessions}
             history={sessionHistory}
             activeClass={activeClass}
+            questions={questions}
             onOpenGame={() => setActiveMenu("territory-grid")}
           />
         )}
@@ -184,30 +202,6 @@ export default function App() {
         )}
 
         {activeMenu === "mobile" && <MobilePreviewView questions={questions} />}
-
-        {(activeMenu === "kelas-siswa" ||
-          activeMenu === "laporan" ||
-          activeMenu === "pengaturan") && (
-          <section className="card">
-            <h2>
-              {activeMenu === "kelas-siswa" &&
-                `Kelas & siswa (${activeClass.name})`}
-              {activeMenu === "laporan" && "Laporan hasil belajar"}
-              {activeMenu === "pengaturan" && "Pengaturan GameEdu"}
-            </h2>
-            <p>
-              Anggota terdaftar di rombel <strong>{activeClass.name}</strong>{" "}
-              (terbagi dalam Tim Garuda, Rajawali, Elang, dan Merpati):
-            </p>
-            <ul>
-              {members.map((member) => (
-                <li key={member.id}>
-                  <strong>{member.name}</strong> ({member.nim})
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
       </main>
     </div>
   );
