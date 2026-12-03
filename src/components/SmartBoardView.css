@@ -1,0 +1,694 @@
+.dolan-sb-shell {
+  background: #0b122b;
+  color: #f8fafc;
+  border-radius: 18px;
+  padding: 24px 28px 34px;
+  box-sizing: border-box;
+  min-height: 540px;
+}
+
+.dolan-sb-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.dolan-sb-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+}
+
+.dolan-sb-logo-badge {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: #4f46e5;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dolan-sb-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.dolan-sb-top-meta {
+  font-size: 12.5px;
+  color: #94a3b8;
+}
+
+.dolan-sb-ghost-btn {
+  height: 34px;
+  padding: 0 13px;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  background: rgba(30, 41, 75, 0.7);
+  color: #e2e8f0;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dolan-sb-ghost-btn:hover {
+  background: rgba(51, 65, 105, 0.9);
+}
+
+.dolan-sb-btn-orange {
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 9px;
+  border: none;
+  background: #f97316;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.dolan-sb-btn-orange:hover {
+  background: #ea580c;
+}
+
+.dolan-sb-btn-orange.full {
+  width: 100%;
+  height: 42px;
+}
+
+.dolan-sb-hero-title {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+}
+
+.dolan-sb-hero-sub {
+  margin: 6px 0 22px;
+  font-size: 13.5px;
+  color: #94a3b8;
+}
+
+.dolan-sb-subhead {
+  margin: 0 0 12px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #cbd5e1;
+}
+
+/* Login smartboard */
+.dolan-sb-login-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 18px;
+  margin-top: 20px;
+}
+
+.dolan-sb-qr-card {
+  background: #131c3d;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 16px;
+  padding: 22px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.dolan-sb-qr-box {
+  width: 136px;
+  height: 136px;
+  border-radius: 14px;
+  background: #ffffff;
+  position: relative;
+  flex-shrink: 0;
+  padding: 14px;
+  box-sizing: border-box;
+}
+
+.qr-corner {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  border: 5px solid #0f172a;
+  border-radius: 5px;
+}
+
+.qr-corner.tl {
+  top: 12px;
+  left: 12px;
+  border-right: none;
+  border-bottom: none;
+}
+
+.qr-corner.tr {
+  top: 12px;
+  right: 12px;
+  border-left: none;
+  border-bottom: none;
+}
+
+.qr-corner.bl {
+  bottom: 12px;
+  left: 12px;
+  border-right: none;
+  border-top: none;
+}
+
+.qr-dots {
+  width: 100%;
+  height: 100%;
+  background-image: radial-gradient(#0f172a 2.5px, transparent 2.5px);
+  background-size: 10px 10px;
+  opacity: 0.85;
+}
+
+.dolan-sb-pill {
+  display: inline-block;
+  background: rgba(16, 185, 129, 0.18);
+  color: #34d399;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-bottom: 6px;
+}
+
+.dolan-sb-qr-copy h3 {
+  margin: 0 0 6px;
+  font-size: 17px;
+  color: #ffffff;
+}
+
+.dolan-sb-qr-copy p {
+  margin: 0 0 12px;
+  font-size: 12.5px;
+  color: #94a3b8;
+  line-height: 1.45;
+}
+
+.dolan-sb-code-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12.5px;
+  color: #cbd5e1;
+}
+
+.dolan-sb-code-line strong {
+  font-size: 20px;
+  letter-spacing: 0.08em;
+  color: #fb923c;
+}
+
+.dolan-sb-qr-copy small {
+  display: block;
+  margin-top: 4px;
+  font-size: 11px;
+  color: #64748b;
+}
+
+.dolan-sb-login-form {
+  background: #131c3d;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 16px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dolan-sb-login-form h3 {
+  margin: 0 0 4px;
+  font-size: 16px;
+  color: #ffffff;
+}
+
+.dolan-sb-login-form label:not(.dolan-sb-check) {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 12px;
+  color: #cbd5e1;
+}
+
+.dolan-sb-login-form input[type="email"],
+.dolan-sb-login-form input[type="password"] {
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 9px;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: #0b122b;
+  color: #ffffff;
+  font-size: 13px;
+}
+
+.dolan-sb-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #cbd5e1;
+  cursor: pointer;
+}
+
+/* Beranda smartboard */
+.dolan-sb-home-grid {
+  display: grid;
+  grid-template-columns: 1.65fr 0.9fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.dolan-sb-session-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dolan-sb-session-card {
+  background: #162044;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 14px;
+  padding: 16px 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.dolan-sb-ses-badge {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.dolan-sb-ses-badge.tone-amber {
+  background: rgba(249, 115, 22, 0.2);
+  color: #fb923c;
+}
+
+.dolan-sb-ses-badge.tone-blue {
+  background: rgba(99, 102, 241, 0.22);
+  color: #a5b4fc;
+}
+
+.dolan-sb-ses-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.dolan-sb-ses-info strong {
+  display: block;
+  font-size: 15px;
+  color: #ffffff;
+}
+
+.dolan-sb-ses-info span {
+  display: block;
+  font-size: 12px;
+  color: #94a3b8;
+  margin-top: 3px;
+}
+
+.dolan-sb-home-side {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.dolan-sb-dark-card {
+  background: #162044;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 14px;
+  padding: 18px;
+}
+
+.dolan-sb-dark-label {
+  display: block;
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+.dolan-sb-dark-class {
+  display: block;
+  font-size: 20px;
+  font-weight: 800;
+  color: #ffffff;
+  margin-top: 4px;
+}
+
+.dolan-sb-dark-students {
+  margin: 4px 0 14px;
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+.dolan-sb-dark-outline-btn {
+  width: 100%;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: transparent;
+  color: #e2e8f0;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dolan-sb-dark-outline-btn:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.dolan-sb-picker-menu {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.picker-item {
+  text-align: left;
+  padding: 7px 10px;
+  border-radius: 7px;
+  border: none;
+  background: rgba(11, 18, 43, 0.6);
+  color: #cbd5e1;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+
+.picker-item.is-active,
+.picker-item:hover {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.dolan-sb-history-title {
+  margin: 0 0 12px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #e2e8f0;
+}
+
+.dolan-sb-history-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dolan-sb-history-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12.5px;
+  color: #cbd5e1;
+}
+
+.dolan-sb-history-list small {
+  color: #64748b;
+}
+
+/* Host view smartboard */
+.dolan-sb-host-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.dolan-sb-host-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.dolan-sb-back-btn {
+  height: 32px;
+  padding: 0 11px;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: #162044;
+  color: #e2e8f0;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dolan-sb-host-title {
+  font-size: 13px;
+  color: #cbd5e1;
+}
+
+.dolan-sb-host-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.dolan-sb-q-counter {
+  font-size: 12.5px;
+  color: #94a3b8;
+}
+
+.dolan-sb-room-box {
+  background: #162044;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: 10px;
+  padding: 6px 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+  color: #94a3b8;
+}
+
+.dolan-sb-room-box strong {
+  font-size: 16px;
+  color: #fb923c;
+  letter-spacing: 0.04em;
+}
+
+.dolan-sb-host-grid {
+  display: grid;
+  grid-template-columns: 1.65fr 0.85fr;
+  gap: 18px;
+  align-items: start;
+}
+
+.dolan-sb-prompt-card {
+  background: #162044;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 16px;
+  padding: 28px 24px;
+  min-height: 150px;
+  display: flex;
+  align-items: center;
+}
+
+.dolan-sb-prompt-card h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.35;
+  color: #ffffff;
+}
+
+.dolan-sb-options-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.dolan-sb-opt {
+  border: 2px solid transparent;
+  border-radius: 12px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.dolan-sb-opt.tone-blue {
+  background: #93c5fd;
+  color: #0f172a;
+}
+
+.dolan-sb-opt.tone-orange {
+  background: #fdba74;
+  color: #0f172a;
+}
+
+.dolan-sb-opt.tone-teal {
+  background: #6ee7b7;
+  color: #0f172a;
+}
+
+.dolan-sb-opt.tone-indigo {
+  background: #c4b5fd;
+  color: #0f172a;
+}
+
+.dolan-sb-opt.is-picked {
+  border-color: #ffffff;
+  box-shadow: 0 0 0 2px #fb923c;
+}
+
+.dolan-sb-opt-key {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  background: rgba(15, 23, 42, 0.14);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12.5px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.dolan-sb-host-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.dolan-sb-host-side {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.dolan-sb-timer-card {
+  background: #162044;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 14px;
+  padding: 18px;
+  text-align: center;
+}
+
+.dolan-sb-side-label {
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+.dolan-sb-timer-num {
+  font-size: 38px;
+  font-weight: 800;
+  color: #fb923c;
+  line-height: 1.1;
+  margin-top: 4px;
+}
+
+.dolan-sb-timer-unit {
+  font-size: 11.5px;
+  color: #94a3b8;
+}
+
+.dolan-sb-timer-bar {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.2);
+  overflow: hidden;
+  margin: 12px 0 8px;
+}
+
+.dolan-sb-timer-fill {
+  height: 100%;
+  background: #f97316;
+  transition: width 0.4s linear;
+}
+
+.dolan-sb-timer-card small {
+  font-size: 11.5px;
+  color: #cbd5e1;
+}
+
+.dolan-sb-lb-card {
+  background: #162044;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 14px;
+  padding: 16px 18px;
+}
+
+.dolan-sb-lb-card h3 {
+  margin: 0 0 12px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #e2e8f0;
+}
+
+.dolan-sb-lb-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.dolan-sb-lb-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12.5px;
+}
+
+.lb-rank {
+  width: 16px;
+  color: #94a3b8;
+  font-weight: 700;
+}
+
+.lb-name {
+  flex: 1;
+  color: #f8fafc;
+  font-weight: 600;
+}
+
+.lb-score {
+  color: #e2e8f0;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 960px) {
+  .dolan-sb-login-grid,
+  .dolan-sb-home-grid,
+  .dolan-sb-host-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .dolan-sb-options-grid {
+    grid-template-columns: 1fr;
+  }
+}

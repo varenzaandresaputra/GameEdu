@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import "./AuthView.css";
 
 const ACCOUNTS_KEY = "gameedu_accounts_v1";
 
@@ -188,7 +189,7 @@ export default function AuthView({ defaultClassName = "XII MIPA 1", onLoginSucce
           <span className="auth-logo-chip">GE</span>
           <div>
             <strong>GameEdu · EduQuest</strong>
-            <small>Platform Pembelajaran & Game Edukasi Interaktif</small>
+            <small>Platform Pembelajaran &amp; Game Edukasi Interaktif</small>
           </div>
         </div>
 
