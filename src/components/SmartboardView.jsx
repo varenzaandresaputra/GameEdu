@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import "./SmartboardView.css";
 
 const SMARTBOARD_SESSIONS = [
   {
@@ -77,7 +78,6 @@ export default function SmartboardView({
   questions = [],
   onOpenGame,
 }) {
-  // Mulai dari "login" agar layar "Masuk sebagai guru" langsung terlihat
   const [stage, setStage] = useState("login");
   const [emailInput, setEmailInput] = useState(currentUser?.email || "");
   const [passwordInput, setPasswordInput] = useState("••••••••");
@@ -149,16 +149,61 @@ export default function SmartboardView({
 
   if (stage === "login") {
     return (
-      <section className="dolan-sb-shell" aria-label="Login smartboard">
-        <header className="dolan-sb-topbar">
-          <div className="dolan-sb-brand">
-            <span className="dolan-sb-logo-badge">GE</span>
+      <section
+        className="dolan-sb-shell"
+        aria-label="Login smartboard"
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          gap: "18px",
+          padding: "20px",
+          marginTop: "16px",
+          background: "#f8fafc",
+          border: "1px solid #e2e8f0",
+          borderRadius: "18px",
+        }}
+      >
+        <header
+          className="dolan-sb-topbar"
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            flexWrap: "wrap",
+            gap: "12px",
+            padding: "14px 18px",
+            background: "#ffffff",
+            border: "1px solid #e2e8f0",
+            borderRadius: "14px",
+          }}
+        >
+          <div
+            className="dolan-sb-brand"
+            style={{ display: "flex", alignItems: "center", gap: "10px" }}
+          >
+            <span
+              className="dolan-sb-logo-badge"
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                justifyContent: "center",
+                width: "34px",
+                height: "34px",
+                borderRadius: "10px",
+                background: "#2563eb",
+                color: "#ffffff",
+                fontWeight: 700,
+              }}
+            >
+              GE
+            </span>
             <strong>GameEdu</strong>
           </div>
-          <div className="dolan-sb-top-actions">
-            <span className="dolan-sb-top-meta">
-              Smartboard · [{className}]
-            </span>
+          <div
+            className="dolan-sb-top-actions"
+            style={{ display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap" }}
+          >
+            <span className="dolan-sb-top-meta">Smartboard · [{className}]</span>
             <button
               type="button"
               className="dolan-sb-ghost-btn"
@@ -169,21 +214,62 @@ export default function SmartboardView({
           </div>
         </header>
 
-        <h2 className="dolan-sb-hero-title">Masuk sebagai guru</h2>
+        <h2
+          className="dolan-sb-hero-title"
+          style={{ margin: 0, fontSize: "24px", fontWeight: 800, color: "#0f172a" }}
+        >
+          Masuk sebagai guru
+        </h2>
 
-        <div className="dolan-sb-login-grid">
-          <div className="dolan-sb-qr-card">
-            <div className="dolan-sb-qr-box" aria-hidden="true">
+        <div
+          className="dolan-sb-login-grid"
+          style={{
+            display: "grid",
+            gridTemplateColumns: "minmax(0, 1.2fr) minmax(260px, 1fr)",
+            gap: "18px",
+            alignItems: "start",
+          }}
+        >
+          <div
+            className="dolan-sb-qr-card"
+            style={{
+              display: "flex",
+              gap: "18px",
+              alignItems: "center",
+              background: "#ffffff",
+              border: "1px solid #e2e8f0",
+              borderRadius: "16px",
+              padding: "20px",
+            }}
+          >
+            <div
+              className="dolan-sb-qr-box"
+              aria-hidden="true"
+              style={{
+                position: "relative",
+                width: "112px",
+                height: "112px",
+                minWidth: "112px",
+                border: "2px solid #0f172a",
+                borderRadius: "12px",
+                background: "#f8fafc",
+              }}
+            >
               <div className="qr-corner tl" />
               <div className="qr-corner tr" />
               <div className="qr-corner bl" />
               <div className="qr-dots" />
             </div>
 
-            <div className="dolan-sb-qr-copy">
+            <div
+              className="dolan-sb-qr-copy"
+              style={{ display: "flex", flexDirection: "column", gap: "6px" }}
+            >
               <span className="dolan-sb-pill">Disarankan</span>
-              <h3>Pindai dari HP atau laptop</h3>
-              <p>
+              <h3 style={{ margin: 0, fontSize: "17px", fontWeight: 700 }}>
+                Pindai dari HP atau laptop
+              </h3>
+              <p style={{ margin: 0, fontSize: "13px", color: "#475569" }}>
                 Buka dashboard guru, pilih <strong>Hubungkan smartboard</strong>,
                 lalu pindai kode ini. Kata sandi tidak perlu diketik di layar kelas.
               </p>
@@ -191,30 +277,60 @@ export default function SmartboardView({
                 <span>Atau masukkan kode</span>
                 <strong>K7Q-29D</strong>
               </div>
-              <small>Kode berganti setiap 60 detik.</small>
+              <small style={{ color: "#64748b", fontSize: "12px" }}>
+                Kode berganti setiap 60 detik.
+              </small>
             </div>
           </div>
 
-          <form className="dolan-sb-login-form" onSubmit={handleLoginSubmit}>
-            <h3>Masuk dengan akun</h3>
-            <label>
+          <form
+            className="dolan-sb-login-form"
+            onSubmit={handleLoginSubmit}
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              gap: "12px",
+              background: "#ffffff",
+              border: "1px solid #e2e8f0",
+              borderRadius: "16px",
+              padding: "20px",
+            }}
+          >
+            <h3 style={{ margin: 0, fontSize: "17px", fontWeight: 700 }}>
+              Masuk dengan akun
+            </h3>
+            <label style={{ display: "flex", flexDirection: "column", gap: "6px", fontSize: "13px", fontWeight: 600 }}>
               <span>Email guru</span>
               <input
                 type="email"
                 value={emailInput}
                 placeholder="nama@sekolah.sch.id"
                 onChange={(e) => setEmailInput(e.target.value)}
+                style={{
+                  width: "100%",
+                  padding: "10px 12px",
+                  border: "1px solid #cbd5e1",
+                  borderRadius: "10px",
+                  background: "#ffffff",
+                }}
               />
             </label>
-            <label>
+            <label style={{ display: "flex", flexDirection: "column", gap: "6px", fontSize: "13px", fontWeight: 600 }}>
               <span>Kata sandi</span>
               <input
                 type="password"
                 value={passwordInput}
                 onChange={(e) => setPasswordInput(e.target.value)}
+                style={{
+                  width: "100%",
+                  padding: "10px 12px",
+                  border: "1px solid #cbd5e1",
+                  borderRadius: "10px",
+                  background: "#ffffff",
+                }}
               />
             </label>
-            <label className="dolan-sb-check">
+            <label className="dolan-sb-check" style={{ display: "flex", alignItems: "center", gap: "8px", fontSize: "13px" }}>
               <input
                 type="checkbox"
                 checked={autoLogoutChecked}
@@ -223,7 +339,20 @@ export default function SmartboardView({
               <span>Keluar otomatis setelah 30 menit tidak aktif</span>
             </label>
 
-            <button type="submit" className="dolan-sb-btn-orange full">
+            <button
+              type="submit"
+              className="dolan-sb-btn-orange full"
+              style={{
+                width: "100%",
+                padding: "10px 16px",
+                border: "none",
+                borderRadius: "10px",
+                background: "#ea580c",
+                color: "#ffffff",
+                fontWeight: 600,
+                cursor: "pointer",
+              }}
+            >
               Masuk
             </button>
           </form>
@@ -236,41 +365,137 @@ export default function SmartboardView({
     const totalQuestions = Math.max(10, hostQuestions.length);
     const currentNum = (qIndex % totalQuestions) + 1;
     const progressPct = Math.min(100, Math.max(8, (secondsLeft / 20) * 100));
+    const bgMap = {
+      blue: "#2563eb",
+      orange: "#ea580c",
+      teal: "#0d9488",
+      indigo: "#4f46e5",
+    };
 
     return (
-      <section className="dolan-sb-shell" aria-label="Host view smartboard">
-        <header className="dolan-sb-host-head">
-          <div className="dolan-sb-host-left">
+      <section
+        className="dolan-sb-shell"
+        aria-label="Host view smartboard"
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          gap: "18px",
+          padding: "20px",
+          marginTop: "16px",
+          background: "#f8fafc",
+          border: "1px solid #e2e8f0",
+          borderRadius: "18px",
+        }}
+      >
+        <header
+          className="dolan-sb-host-head"
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            flexWrap: "wrap",
+            gap: "12px",
+            padding: "14px 18px",
+            background: "#ffffff",
+            border: "1px solid #e2e8f0",
+            borderRadius: "14px",
+          }}
+        >
+          <div
+            className="dolan-sb-host-left"
+            style={{ display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap" }}
+          >
             <button
               type="button"
               className="dolan-sb-back-btn"
+              style={{
+                padding: "8px 14px",
+                border: "1px solid #cbd5e1",
+                borderRadius: "10px",
+                background: "#ffffff",
+                color: "#0f172a",
+                fontWeight: 600,
+                cursor: "pointer",
+              }}
               onClick={() => setStage("home")}
             >
               ← Beranda layar
             </button>
-            <span className="dolan-sb-host-title">
+            <span className="dolan-sb-host-title" style={{ fontSize: "14px", color: "#334155" }}>
               <strong>GameEdu</strong> · {activeSession.title} · {subjectLabel} · Bab 3
             </span>
           </div>
 
-          <div className="dolan-sb-host-right">
-            <span className="dolan-sb-q-counter">
+          <div
+            className="dolan-sb-host-right"
+            style={{ display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap" }}
+          >
+            <span
+              className="dolan-sb-q-counter"
+              style={{
+                fontSize: "12.5px",
+                fontWeight: 700,
+                background: "#f1f5f9",
+                padding: "6px 12px",
+                borderRadius: "999px",
+              }}
+            >
               Soal {currentNum} / {totalQuestions}
             </span>
-            <div className="dolan-sb-room-box">
+            <div
+              className="dolan-sb-room-box"
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: "8px",
+                background: "#eff6ff",
+                border: "1px solid #bfdbfe",
+                padding: "6px 12px",
+                borderRadius: "10px",
+                fontSize: "12.5px",
+              }}
+            >
               <span>Kode room</span>
-              <strong>482 913</strong>
+              <strong style={{ fontSize: "14px", color: "#1d4ed8" }}>482 913</strong>
             </div>
           </div>
         </header>
 
-        <div className="dolan-sb-host-grid">
-          <div className="dolan-sb-host-main">
-            <div className="dolan-sb-prompt-card">
-              <h2>{currentQuestion.prompt}</h2>
+        <div
+          className="dolan-sb-host-grid"
+          style={{
+            display: "grid",
+            gridTemplateColumns: "minmax(0, 1.7fr) minmax(240px, 1fr)",
+            gap: "18px",
+            alignItems: "start",
+          }}
+        >
+          <div
+            className="dolan-sb-host-main"
+            style={{ display: "flex", flexDirection: "column", gap: "14px" }}
+          >
+            <div
+              className="dolan-sb-prompt-card"
+              style={{
+                background: "#ffffff",
+                border: "1px solid #e2e8f0",
+                borderRadius: "16px",
+                padding: "20px",
+              }}
+            >
+              <h2 style={{ margin: 0, fontSize: "20px", lineHeight: 1.45, color: "#0f172a" }}>
+                {currentQuestion.prompt}
+              </h2>
             </div>
 
-            <div className="dolan-sb-options-grid">
+            <div
+              className="dolan-sb-options-grid"
+              style={{
+                display: "grid",
+                gridTemplateColumns: "1fr 1fr",
+                gap: "12px",
+              }}
+            >
               {currentQuestion.options.map((opt) => {
                 const picked = selectedOption === opt.key;
                 return (
@@ -280,19 +505,60 @@ export default function SmartboardView({
                     className={`dolan-sb-opt tone-${opt.tone} ${
                       picked ? "is-picked" : ""
                     }`}
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: "12px",
+                      textAlign: "left",
+                      padding: "14px 16px",
+                      borderRadius: "14px",
+                      border: picked ? "2px solid #0f172a" : "2px solid transparent",
+                      background: bgMap[opt.tone] || "#2563eb",
+                      color: "#ffffff",
+                      fontSize: "14.5px",
+                      fontWeight: 600,
+                      cursor: "pointer",
+                    }}
                     onClick={() => setSelectedOption(opt.key)}
                   >
-                    <span className="dolan-sb-opt-key">{opt.key}</span>
+                    <span
+                      className="dolan-sb-opt-key"
+                      style={{
+                        width: "28px",
+                        height: "28px",
+                        minWidth: "28px",
+                        borderRadius: "8px",
+                        background: "rgba(255, 255, 255, 0.22)",
+                        display: "inline-flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        fontWeight: 800,
+                      }}
+                    >
+                      {opt.key}
+                    </span>
                     <span className="dolan-sb-opt-text">{opt.text}</span>
                   </button>
                 );
               })}
             </div>
 
-            <div className="dolan-sb-host-controls">
+            <div
+              className="dolan-sb-host-controls"
+              style={{ display: "flex", justifyContent: "space-between", gap: "12px" }}
+            >
               <button
                 type="button"
                 className="dolan-sb-ghost-btn"
+                style={{
+                  padding: "9px 14px",
+                  border: "1px solid #cbd5e1",
+                  borderRadius: "10px",
+                  background: "#ffffff",
+                  color: "#0f172a",
+                  fontWeight: 600,
+                  cursor: "pointer",
+                }}
                 onClick={() =>
                   setQIndex(
                     (prev) => (prev - 1 + hostQuestions.length) % hostQuestions.length
@@ -304,6 +570,15 @@ export default function SmartboardView({
               <button
                 type="button"
                 className="dolan-sb-btn-orange"
+                style={{
+                  padding: "9px 16px",
+                  border: "none",
+                  borderRadius: "10px",
+                  background: "#ea580c",
+                  color: "#ffffff",
+                  fontWeight: 600,
+                  cursor: "pointer",
+                }}
                 onClick={() => {
                   setQIndex((prev) => (prev + 1) % hostQuestions.length);
                   setSecondsLeft(20);
@@ -315,30 +590,118 @@ export default function SmartboardView({
             </div>
           </div>
 
-          <aside className="dolan-sb-host-side">
-            <div className="dolan-sb-timer-card">
-              <span className="dolan-sb-side-label">Sisa waktu</span>
-              <div className="dolan-sb-timer-num">{secondsLeft}</div>
-              <span className="dolan-sb-timer-unit">detik</span>
-              <div className="dolan-sb-timer-bar">
+          <aside
+            className="dolan-sb-host-side"
+            style={{ display: "flex", flexDirection: "column", gap: "14px" }}
+          >
+            <div
+              className="dolan-sb-timer-card"
+              style={{
+                background: "#ffffff",
+                border: "1px solid #e2e8f0",
+                borderRadius: "16px",
+                padding: "18px",
+              }}
+            >
+              <span
+                className="dolan-sb-side-label"
+                style={{
+                  fontSize: "11.5px",
+                  fontWeight: 700,
+                  textTransform: "uppercase",
+                  color: "#64748b",
+                }}
+              >
+                Sisa waktu
+              </span>
+              <div
+                className="dolan-sb-timer-num"
+                style={{ fontSize: "36px", fontWeight: 800, color: "#0f172a", lineHeight: 1.1, marginTop: "6px" }}
+              >
+                {secondsLeft}
+              </div>
+              <span className="dolan-sb-timer-unit" style={{ fontSize: "13px", color: "#64748b" }}>
+                detik
+              </span>
+              <div
+                className="dolan-sb-timer-bar"
+                style={{
+                  height: "8px",
+                  borderRadius: "999px",
+                  background: "#e2e8f0",
+                  overflow: "hidden",
+                  margin: "10px 0 8px",
+                }}
+              >
                 <div
                   className="dolan-sb-timer-fill"
-                  style={{ width: `${progressPct}%` }}
+                  style={{ width: `${progressPct}%`, height: "100%", background: "#2563eb" }}
                 />
               </div>
-              <small>
+              <small style={{ color: "#475569", fontSize: "12px" }}>
                 {currentQuestion.answered} dari {studentCount} siswa sudah menjawab
               </small>
             </div>
 
-            <div className="dolan-sb-lb-card">
-              <h3>Papan peringkat</h3>
-              <ol className="dolan-sb-lb-list">
+            <div
+              className="dolan-sb-lb-card"
+              style={{
+                background: "#ffffff",
+                border: "1px solid #e2e8f0",
+                borderRadius: "16px",
+                padding: "18px",
+              }}
+            >
+              <h3 style={{ margin: "0 0 10px", fontSize: "15px", fontWeight: 700 }}>
+                Papan peringkat
+              </h3>
+              <ol
+                className="dolan-sb-lb-list"
+                style={{
+                  listStyle: "none",
+                  margin: 0,
+                  padding: 0,
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: "8px",
+                }}
+              >
                 {LEADERBOARD_ROWS.map((row) => (
-                  <li key={row.rank}>
-                    <span className="lb-rank">{row.rank}</span>
-                    <span className="lb-name">{row.name}</span>
-                    <strong className="lb-score">{row.score}</strong>
+                  <li
+                    key={row.rank}
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "space-between",
+                      gap: "10px",
+                      padding: "8px 10px",
+                      borderRadius: "10px",
+                      background: "#f8fafc",
+                      fontSize: "13px",
+                    }}
+                  >
+                    <span
+                      className="lb-rank"
+                      style={{
+                        width: "22px",
+                        height: "22px",
+                        borderRadius: "999px",
+                        background: "#e2e8f0",
+                        fontSize: "12px",
+                        fontWeight: 700,
+                        display: "inline-flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                      }}
+                    >
+                      {row.rank}
+                    </span>
+                    <span className="lb-name" style={{ flex: 1, fontWeight: 600 }}>
+                      {row.name}
+                    </span>
+                    <strong className="lb-score" style={{ color: "#1d4ed8" }}>
+                      {row.score}
+                    </strong>
                   </li>
                 ))}
               </ol>
@@ -350,19 +713,75 @@ export default function SmartboardView({
   }
 
   return (
-    <section className="dolan-sb-shell" aria-label="Beranda smartboard">
-      <header className="dolan-sb-topbar">
-        <div className="dolan-sb-brand">
-          <span className="dolan-sb-logo-badge">GE</span>
+    <section
+      className="dolan-sb-shell"
+      aria-label="Beranda smartboard"
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        gap: "18px",
+        padding: "20px",
+        marginTop: "16px",
+        background: "#f8fafc",
+        border: "1px solid #e2e8f0",
+        borderRadius: "18px",
+      }}
+    >
+      <header
+        className="dolan-sb-topbar"
+        style={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          flexWrap: "wrap",
+          gap: "12px",
+          padding: "14px 18px",
+          background: "#ffffff",
+          border: "1px solid #e2e8f0",
+          borderRadius: "14px",
+        }}
+      >
+        <div
+          className="dolan-sb-brand"
+          style={{ display: "flex", alignItems: "center", gap: "10px" }}
+        >
+          <span
+            className="dolan-sb-logo-badge"
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              justifyContent: "center",
+              width: "34px",
+              height: "34px",
+              borderRadius: "10px",
+              background: "#2563eb",
+              color: "#ffffff",
+              fontWeight: 700,
+            }}
+          >
+            GE
+          </span>
           <strong>GameEdu</strong>
         </div>
-        <div className="dolan-sb-top-actions">
+        <div
+          className="dolan-sb-top-actions"
+          style={{ display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap" }}
+        >
           <span className="dolan-sb-top-meta">
             {teacherLabel} · {subjectLabel}
           </span>
           <button
             type="button"
             className="dolan-sb-ghost-btn"
+            style={{
+              padding: "8px 14px",
+              border: "1px solid #cbd5e1",
+              borderRadius: "10px",
+              background: "#ffffff",
+              color: "#0f172a",
+              fontWeight: 600,
+              cursor: "pointer",
+            }}
             onClick={() => setStage("login")}
           >
             Keluar
@@ -370,28 +789,100 @@ export default function SmartboardView({
         </div>
       </header>
 
-      <div className="dolan-sb-home-grid">
-        <div className="dolan-sb-home-main">
-          <h2 className="dolan-sb-hero-title">Selamat datang, siap main?</h2>
-          <p className="dolan-sb-hero-sub">
+      <div
+        className="dolan-sb-home-grid"
+        style={{
+          display: "grid",
+          gridTemplateColumns: "minmax(0, 1.6fr) minmax(240px, 1fr)",
+          gap: "18px",
+          alignItems: "start",
+        }}
+      >
+        <div
+          className="dolan-sb-home-main"
+          style={{
+            background: "#ffffff",
+            border: "1px solid #e2e8f0",
+            borderRadius: "16px",
+            padding: "20px",
+          }}
+        >
+          <h2
+            className="dolan-sb-hero-title"
+            style={{ margin: 0, fontSize: "24px", fontWeight: 800, color: "#0f172a" }}
+          >
+            Selamat datang, siap main?
+          </h2>
+          <p
+            className="dolan-sb-hero-sub"
+            style={{ margin: "4px 0 0", fontSize: "14px", color: "#64748b" }}
+          >
             Sesi yang dibuat di dashboard guru muncul di sini.
           </p>
 
-          <h3 className="dolan-sb-subhead">Sesi siap dimainkan</h3>
+          <h3
+            className="dolan-sb-subhead"
+            style={{ margin: "18px 0 12px", fontSize: "15px", fontWeight: 700, color: "#1e293b" }}
+          >
+            Sesi siap dimainkan
+          </h3>
 
-          <div className="dolan-sb-session-list">
+          <div
+            className="dolan-sb-session-list"
+            style={{ display: "flex", flexDirection: "column", gap: "12px" }}
+          >
             {SMARTBOARD_SESSIONS.map((ses) => (
-              <div key={ses.id} className="dolan-sb-session-card">
-                <span className={`dolan-sb-ses-badge tone-${ses.tone}`}>
+              <div
+                key={ses.id}
+                className="dolan-sb-session-card"
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                  gap: "14px",
+                  padding: "14px 16px",
+                  border: "1px solid #e2e8f0",
+                  borderRadius: "14px",
+                  background: "#f8fafc",
+                }}
+              >
+                <span
+                  className={`dolan-sb-ses-badge tone-${ses.tone}`}
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    width: "42px",
+                    height: "42px",
+                    minWidth: "42px",
+                    borderRadius: "12px",
+                    background: ses.tone === "blue" ? "#2563eb" : "#d97706",
+                    color: "#ffffff",
+                    fontWeight: 800,
+                  }}
+                >
                   {ses.code}
                 </span>
-                <div className="dolan-sb-ses-info">
-                  <strong>{ses.title}</strong>
-                  <span>{ses.meta}</span>
+                <div
+                  className="dolan-sb-ses-info"
+                  style={{ flex: 1, display: "flex", flexDirection: "column", gap: "3px" }}
+                >
+                  <strong style={{ color: "#0f172a", fontSize: "15px" }}>{ses.title}</strong>
+                  <span style={{ color: "#64748b", fontSize: "12.5px" }}>{ses.meta}</span>
                 </div>
                 <button
                   type="button"
                   className="dolan-sb-btn-orange"
+                  style={{
+                    padding: "10px 16px",
+                    border: "none",
+                    borderRadius: "10px",
+                    background: "#ea580c",
+                    color: "#ffffff",
+                    fontWeight: 600,
+                    cursor: "pointer",
+                    whiteSpace: "nowrap",
+                  }}
                   onClick={() => handleOpenScreen(ses)}
                 >
                   Buka di layar
@@ -401,22 +892,77 @@ export default function SmartboardView({
           </div>
         </div>
 
-        <aside className="dolan-sb-home-side">
-          <div className="dolan-sb-dark-card">
-            <span className="dolan-sb-dark-label">Kelas aktif</span>
-            <strong className="dolan-sb-dark-class">{className}</strong>
-            <p className="dolan-sb-dark-students">{studentCount} siswa terdaftar</p>
+        <aside
+          className="dolan-sb-home-side"
+          style={{ display: "flex", flexDirection: "column", gap: "14px" }}
+        >
+          <div
+            className="dolan-sb-dark-card"
+            style={{
+              background: "#0f172a",
+              color: "#f8fafc",
+              borderRadius: "16px",
+              padding: "18px",
+            }}
+          >
+            <span
+              className="dolan-sb-dark-label"
+              style={{
+                fontSize: "11px",
+                textTransform: "uppercase",
+                letterSpacing: "0.06em",
+                color: "#94a3b8",
+              }}
+            >
+              Kelas aktif
+            </span>
+            <strong
+              className="dolan-sb-dark-class"
+              style={{
+                display: "block",
+                marginTop: "6px",
+                fontSize: "20px",
+                fontWeight: 800,
+                color: "#ffffff",
+              }}
+            >
+              {className}
+            </strong>
+            <p
+              className="dolan-sb-dark-students"
+              style={{ margin: "4px 0 12px", fontSize: "13px", color: "#cbd5e1" }}
+            >
+              {studentCount} siswa terdaftar
+            </p>
 
             <button
               type="button"
               className="dolan-sb-dark-outline-btn"
+              style={{
+                width: "100%",
+                padding: "9px 14px",
+                borderRadius: "10px",
+                border: "1px solid rgba(248, 250, 252, 0.24)",
+                background: "rgba(255, 255, 255, 0.08)",
+                color: "#ffffff",
+                fontWeight: 600,
+                cursor: "pointer",
+              }}
               onClick={() => setShowClassPicker((prev) => !prev)}
             >
               Ganti kelas
             </button>
 
             {showClassPicker && (
-              <div className="dolan-sb-picker-menu">
+              <div
+                className="dolan-sb-picker-menu"
+                style={{
+                  marginTop: "10px",
+                  display: "grid",
+                  gridTemplateColumns: "1fr 1fr",
+                  gap: "8px",
+                }}
+              >
                 {CLASS_CHOICES.map((c) => (
                   <button
                     key={c}
@@ -424,6 +970,16 @@ export default function SmartboardView({
                     className={
                       c === className ? "picker-item is-active" : "picker-item"
                     }
+                    style={{
+                      padding: "8px 10px",
+                      borderRadius: "8px",
+                      border: "1px solid #334155",
+                      background: c === className ? "#2563eb" : "#1e293b",
+                      color: "#ffffff",
+                      fontSize: "12px",
+                      fontWeight: 600,
+                      cursor: "pointer",
+                    }}
                     onClick={() => {
                       setClassName(c);
                       setStudentCount(c === "XI IPA 2" ? 32 : 30);
@@ -437,13 +993,45 @@ export default function SmartboardView({
             )}
           </div>
 
-          <div className="dolan-sb-dark-card">
-            <h3 className="dolan-sb-history-title">Riwayat sesi</h3>
-            <ul className="dolan-sb-history-list">
+          <div
+            className="dolan-sb-dark-card"
+            style={{
+              background: "#0f172a",
+              color: "#f8fafc",
+              borderRadius: "16px",
+              padding: "18px",
+            }}
+          >
+            <h3
+              className="dolan-sb-history-title"
+              style={{ margin: "0 0 10px", fontSize: "15px", fontWeight: 700, color: "#ffffff" }}
+            >
+              Riwayat sesi
+            </h3>
+            <ul
+              className="dolan-sb-history-list"
+              style={{
+                listStyle: "none",
+                margin: 0,
+                padding: 0,
+                display: "flex",
+                flexDirection: "column",
+                gap: "8px",
+              }}
+            >
               {recentHistory.map((item) => (
-                <li key={item.id}>
+                <li
+                  key={item.id}
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    gap: "8px",
+                    fontSize: "13px",
+                  }}
+                >
                   <span>{item.title}</span>
-                  <small>{item.time}</small>
+                  <small style={{ color: "#94a3b8" }}>{item.time}</small>
                 </li>
               ))}
             </ul>
@@ -451,7 +1039,17 @@ export default function SmartboardView({
               <button
                 type="button"
                 className="dolan-sb-dark-outline-btn"
-                style={{ marginTop: "12px" }}
+                style={{
+                  width: "100%",
+                  marginTop: "12px",
+                  padding: "9px 14px",
+                  borderRadius: "10px",
+                  border: "1px solid rgba(248, 250, 252, 0.24)",
+                  background: "rgba(255, 255, 255, 0.08)",
+                  color: "#ffffff",
+                  fontWeight: 600,
+                  cursor: "pointer",
+                }}
                 onClick={onOpenGame}
               >
                 Buka Territory Grid
