@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
 
-
 const SMARTBOARD_SESSIONS = [
   {
     id: "sb-ses-1",
@@ -92,6 +91,19 @@ export default function SmartboardView({
   const [secondsLeft, setSecondsLeft] = useState(12);
   const [selectedOption, setSelectedOption] = useState(null);
 
+  const [isMobile, setIsMobile] = useState(() =>
+    typeof window !== "undefined" ? window.innerWidth <= 768 : false
+  );
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const mediaQuery = window.matchMedia("(max-width: 768px)");
+    const handleChange = () => setIsMobile(mediaQuery.matches);
+    handleChange();
+    mediaQuery.addEventListener("change", handleChange);
+    return () => mediaQuery.removeEventListener("change", handleChange);
+  }, []);
+
   const hostQuestions = useMemo(() => {
     if (!Array.isArray(questions) || questions.length === 0) {
       return DEFAULT_HOST_QUESTIONS;
@@ -155,12 +167,14 @@ export default function SmartboardView({
         style={{
           display: "flex",
           flexDirection: "column",
-          gap: "18px",
-          padding: "20px",
-          marginTop: "16px",
+          gap: "16px",
+          padding: isMobile ? "14px" : "20px",
+          marginTop: "12px",
           background: "#f8fafc",
           border: "1px solid #e2e8f0",
           borderRadius: "18px",
+          maxWidth: "100%",
+          boxSizing: "border-box",
         }}
       >
         <header
@@ -171,7 +185,7 @@ export default function SmartboardView({
             justifyContent: "space-between",
             flexWrap: "wrap",
             gap: "12px",
-            padding: "14px 18px",
+            padding: "14px 16px",
             background: "#ffffff",
             border: "1px solid #e2e8f0",
             borderRadius: "14px",
@@ -201,12 +215,31 @@ export default function SmartboardView({
           </div>
           <div
             className="dolan-sb-top-actions"
-            style={{ display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap" }}
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: "10px",
+              flexWrap: "wrap",
+              width: isMobile ? "100%" : "auto",
+              justifyContent: isMobile ? "space-between" : "flex-end",
+            }}
           >
-            <span className="dolan-sb-top-meta">Smartboard · [{className}]</span>
+            <span className="dolan-sb-top-meta" style={{ fontSize: "13px" }}>
+              Smartboard · [{className}]
+            </span>
             <button
               type="button"
               className="dolan-sb-ghost-btn"
+              style={{
+                padding: "8px 12px",
+                border: "1px solid #cbd5e1",
+                borderRadius: "10px",
+                background: "#ffffff",
+                color: "#0f172a",
+                fontWeight: 600,
+                fontSize: "13px",
+                cursor: "pointer",
+              }}
               onClick={() => setStage("home")}
             >
               Ke Beranda layar →
@@ -216,7 +249,12 @@ export default function SmartboardView({
 
         <h2
           className="dolan-sb-hero-title"
-          style={{ margin: 0, fontSize: "24px", fontWeight: 800, color: "#0f172a" }}
+          style={{
+            margin: 0,
+            fontSize: isMobile ? "21px" : "24px",
+            fontWeight: 800,
+            color: "#0f172a",
+          }}
         >
           Masuk sebagai guru
         </h2>
@@ -225,8 +263,10 @@ export default function SmartboardView({
           className="dolan-sb-login-grid"
           style={{
             display: "grid",
-            gridTemplateColumns: "minmax(0, 1.2fr) minmax(260px, 1fr)",
-            gap: "18px",
+            gridTemplateColumns: isMobile
+              ? "1fr"
+              : "minmax(0, 1.2fr) minmax(260px, 1fr)",
+            gap: "16px",
             alignItems: "start",
           }}
         >
@@ -234,12 +274,14 @@ export default function SmartboardView({
             className="dolan-sb-qr-card"
             style={{
               display: "flex",
-              gap: "18px",
-              alignItems: "center",
+              flexDirection: isMobile ? "column" : "row",
+              gap: "16px",
+              alignItems: isMobile ? "flex-start" : "center",
               background: "#ffffff",
               border: "1px solid #e2e8f0",
               borderRadius: "16px",
-              padding: "20px",
+              padding: "18px",
+              minWidth: 0,
             }}
           >
             <div
@@ -247,9 +289,9 @@ export default function SmartboardView({
               aria-hidden="true"
               style={{
                 position: "relative",
-                width: "112px",
-                height: "112px",
-                minWidth: "112px",
+                width: "104px",
+                height: "104px",
+                minWidth: "104px",
                 border: "2px solid #0f172a",
                 borderRadius: "12px",
                 background: "#f8fafc",
@@ -263,18 +305,23 @@ export default function SmartboardView({
 
             <div
               className="dolan-sb-qr-copy"
-              style={{ display: "flex", flexDirection: "column", gap: "6px" }}
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                gap: "6px",
+                minWidth: 0,
+              }}
             >
               <span className="dolan-sb-pill">Disarankan</span>
               <h3 style={{ margin: 0, fontSize: "17px", fontWeight: 700 }}>
                 Pindai dari HP atau laptop
               </h3>
-              <p style={{ margin: 0, fontSize: "13px", color: "#475569" }}>
+              <p style={{ margin: 0, fontSize: "13px", color: "#475569", lineHeight: 1.5 }}>
                 Buka dashboard guru, pilih <strong>Hubungkan smartboard</strong>,
                 lalu pindai kode ini. Kata sandi tidak perlu diketik di layar kelas.
               </p>
               <div className="dolan-sb-code-line">
-                <span>Atau masukkan kode</span>
+                <span>Atau masukkan kode </span>
                 <strong>K7Q-29D</strong>
               </div>
               <small style={{ color: "#64748b", fontSize: "12px" }}>
@@ -293,13 +340,22 @@ export default function SmartboardView({
               background: "#ffffff",
               border: "1px solid #e2e8f0",
               borderRadius: "16px",
-              padding: "20px",
+              padding: "18px",
+              minWidth: 0,
             }}
           >
             <h3 style={{ margin: 0, fontSize: "17px", fontWeight: 700 }}>
               Masuk dengan akun
             </h3>
-            <label style={{ display: "flex", flexDirection: "column", gap: "6px", fontSize: "13px", fontWeight: 600 }}>
+            <label
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                gap: "6px",
+                fontSize: "13px",
+                fontWeight: 600,
+              }}
+            >
               <span>Email guru</span>
               <input
                 type="email"
@@ -308,6 +364,7 @@ export default function SmartboardView({
                 onChange={(e) => setEmailInput(e.target.value)}
                 style={{
                   width: "100%",
+                  boxSizing: "border-box",
                   padding: "10px 12px",
                   border: "1px solid #cbd5e1",
                   borderRadius: "10px",
@@ -315,7 +372,15 @@ export default function SmartboardView({
                 }}
               />
             </label>
-            <label style={{ display: "flex", flexDirection: "column", gap: "6px", fontSize: "13px", fontWeight: 600 }}>
+            <label
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                gap: "6px",
+                fontSize: "13px",
+                fontWeight: 600,
+              }}
+            >
               <span>Kata sandi</span>
               <input
                 type="password"
@@ -323,6 +388,7 @@ export default function SmartboardView({
                 onChange={(e) => setPasswordInput(e.target.value)}
                 style={{
                   width: "100%",
+                  boxSizing: "border-box",
                   padding: "10px 12px",
                   border: "1px solid #cbd5e1",
                   borderRadius: "10px",
@@ -330,7 +396,15 @@ export default function SmartboardView({
                 }}
               />
             </label>
-            <label className="dolan-sb-check" style={{ display: "flex", alignItems: "center", gap: "8px", fontSize: "13px" }}>
+            <label
+              className="dolan-sb-check"
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: "8px",
+                fontSize: "13px",
+              }}
+            >
               <input
                 type="checkbox"
                 checked={autoLogoutChecked}
@@ -379,23 +453,25 @@ export default function SmartboardView({
         style={{
           display: "flex",
           flexDirection: "column",
-          gap: "18px",
-          padding: "20px",
-          marginTop: "16px",
+          gap: "16px",
+          padding: isMobile ? "14px" : "20px",
+          marginTop: "12px",
           background: "#f8fafc",
           border: "1px solid #e2e8f0",
           borderRadius: "18px",
+          maxWidth: "100%",
+          boxSizing: "border-box",
         }}
       >
         <header
           className="dolan-sb-host-head"
           style={{
             display: "flex",
-            alignItems: "center",
+            alignItems: isMobile ? "stretch" : "center",
             justifyContent: "space-between",
-            flexWrap: "wrap",
+            flexDirection: isMobile ? "column" : "row",
             gap: "12px",
-            padding: "14px 18px",
+            padding: "14px 16px",
             background: "#ffffff",
             border: "1px solid #e2e8f0",
             borderRadius: "14px",
@@ -403,7 +479,13 @@ export default function SmartboardView({
         >
           <div
             className="dolan-sb-host-left"
-            style={{ display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap" }}
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: "10px",
+              flexWrap: "wrap",
+              minWidth: 0,
+            }}
           >
             <button
               type="button"
@@ -421,14 +503,23 @@ export default function SmartboardView({
             >
               ← Beranda layar
             </button>
-            <span className="dolan-sb-host-title" style={{ fontSize: "14px", color: "#334155" }}>
+            <span
+              className="dolan-sb-host-title"
+              style={{ fontSize: "13.5px", color: "#334155" }}
+            >
               <strong>GameEdu</strong> · {activeSession.title} · {subjectLabel} · Bab 3
             </span>
           </div>
 
           <div
             className="dolan-sb-host-right"
-            style={{ display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap" }}
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: isMobile ? "space-between" : "flex-end",
+              gap: "10px",
+              flexWrap: "wrap",
+            }}
           >
             <span
               className="dolan-sb-q-counter"
@@ -465,14 +556,21 @@ export default function SmartboardView({
           className="dolan-sb-host-grid"
           style={{
             display: "grid",
-            gridTemplateColumns: "minmax(0, 1.7fr) minmax(240px, 1fr)",
-            gap: "18px",
+            gridTemplateColumns: isMobile
+              ? "1fr"
+              : "minmax(0, 1.7fr) minmax(240px, 1fr)",
+            gap: "16px",
             alignItems: "start",
           }}
         >
           <div
             className="dolan-sb-host-main"
-            style={{ display: "flex", flexDirection: "column", gap: "14px" }}
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              gap: "14px",
+              minWidth: 0,
+            }}
           >
             <div
               className="dolan-sb-prompt-card"
@@ -480,10 +578,17 @@ export default function SmartboardView({
                 background: "#ffffff",
                 border: "1px solid #e2e8f0",
                 borderRadius: "16px",
-                padding: "20px",
+                padding: "18px",
               }}
             >
-              <h2 style={{ margin: 0, fontSize: "20px", lineHeight: 1.45, color: "#0f172a" }}>
+              <h2
+                style={{
+                  margin: 0,
+                  fontSize: isMobile ? "17px" : "20px",
+                  lineHeight: 1.45,
+                  color: "#0f172a",
+                }}
+              >
                 {currentQuestion.prompt}
               </h2>
             </div>
@@ -492,7 +597,7 @@ export default function SmartboardView({
               className="dolan-sb-options-grid"
               style={{
                 display: "grid",
-                gridTemplateColumns: "1fr 1fr",
+                gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr",
                 gap: "12px",
               }}
             >
@@ -512,12 +617,15 @@ export default function SmartboardView({
                       textAlign: "left",
                       padding: "14px 16px",
                       borderRadius: "14px",
-                      border: picked ? "2px solid #0f172a" : "2px solid transparent",
+                      border: picked
+                        ? "2px solid #0f172a"
+                        : "2px solid transparent",
                       background: bgMap[opt.tone] || "#2563eb",
                       color: "#ffffff",
                       fontSize: "14.5px",
                       fontWeight: 600,
                       cursor: "pointer",
+                      minWidth: 0,
                     }}
                     onClick={() => setSelectedOption(opt.key)}
                   >
@@ -545,7 +653,12 @@ export default function SmartboardView({
 
             <div
               className="dolan-sb-host-controls"
-              style={{ display: "flex", justifyContent: "space-between", gap: "12px" }}
+              style={{
+                display: "flex",
+                flexDirection: isMobile ? "column" : "row",
+                justifyContent: "space-between",
+                gap: "10px",
+              }}
             >
               <button
                 type="button"
@@ -558,6 +671,7 @@ export default function SmartboardView({
                   color: "#0f172a",
                   fontWeight: 600,
                   cursor: "pointer",
+                  width: isMobile ? "100%" : "auto",
                 }}
                 onClick={() =>
                   setQIndex(
@@ -578,6 +692,7 @@ export default function SmartboardView({
                   color: "#ffffff",
                   fontWeight: 600,
                   cursor: "pointer",
+                  width: isMobile ? "100%" : "auto",
                 }}
                 onClick={() => {
                   setQIndex((prev) => (prev + 1) % hostQuestions.length);
@@ -592,7 +707,12 @@ export default function SmartboardView({
 
           <aside
             className="dolan-sb-host-side"
-            style={{ display: "flex", flexDirection: "column", gap: "14px" }}
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              gap: "14px",
+              minWidth: 0,
+            }}
           >
             <div
               className="dolan-sb-timer-card"
@@ -616,11 +736,20 @@ export default function SmartboardView({
               </span>
               <div
                 className="dolan-sb-timer-num"
-                style={{ fontSize: "36px", fontWeight: 800, color: "#0f172a", lineHeight: 1.1, marginTop: "6px" }}
+                style={{
+                  fontSize: "36px",
+                  fontWeight: 800,
+                  color: "#0f172a",
+                  lineHeight: 1.1,
+                  marginTop: "6px",
+                }}
               >
                 {secondsLeft}
               </div>
-              <span className="dolan-sb-timer-unit" style={{ fontSize: "13px", color: "#64748b" }}>
+              <span
+                className="dolan-sb-timer-unit"
+                style={{ fontSize: "13px", color: "#64748b" }}
+              >
                 detik
               </span>
               <div
@@ -635,7 +764,11 @@ export default function SmartboardView({
               >
                 <div
                   className="dolan-sb-timer-fill"
-                  style={{ width: `${progressPct}%`, height: "100%", background: "#2563eb" }}
+                  style={{
+                    width: `${progressPct}%`,
+                    height: "100%",
+                    background: "#2563eb",
+                  }}
                 />
               </div>
               <small style={{ color: "#475569", fontSize: "12px" }}>
@@ -719,12 +852,14 @@ export default function SmartboardView({
       style={{
         display: "flex",
         flexDirection: "column",
-        gap: "18px",
-        padding: "20px",
-        marginTop: "16px",
+        gap: "16px",
+        padding: isMobile ? "14px" : "20px",
+        marginTop: "12px",
         background: "#f8fafc",
         border: "1px solid #e2e8f0",
         borderRadius: "18px",
+        maxWidth: "100%",
+        boxSizing: "border-box",
       }}
     >
       <header
@@ -735,7 +870,7 @@ export default function SmartboardView({
           justifyContent: "space-between",
           flexWrap: "wrap",
           gap: "12px",
-          padding: "14px 18px",
+          padding: "14px 16px",
           background: "#ffffff",
           border: "1px solid #e2e8f0",
           borderRadius: "14px",
@@ -765,9 +900,16 @@ export default function SmartboardView({
         </div>
         <div
           className="dolan-sb-top-actions"
-          style={{ display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap" }}
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: "10px",
+            flexWrap: "wrap",
+            width: isMobile ? "100%" : "auto",
+            justifyContent: isMobile ? "space-between" : "flex-end",
+          }}
         >
-          <span className="dolan-sb-top-meta">
+          <span className="dolan-sb-top-meta" style={{ fontSize: "13px" }}>
             {teacherLabel} · {subjectLabel}
           </span>
           <button
@@ -793,8 +935,10 @@ export default function SmartboardView({
         className="dolan-sb-home-grid"
         style={{
           display: "grid",
-          gridTemplateColumns: "minmax(0, 1.6fr) minmax(240px, 1fr)",
-          gap: "18px",
+          gridTemplateColumns: isMobile
+            ? "1fr"
+            : "minmax(0, 1.6fr) minmax(240px, 1fr)",
+          gap: "16px",
           alignItems: "start",
         }}
       >
@@ -804,12 +948,18 @@ export default function SmartboardView({
             background: "#ffffff",
             border: "1px solid #e2e8f0",
             borderRadius: "16px",
-            padding: "20px",
+            padding: isMobile ? "16px" : "20px",
+            minWidth: 0,
           }}
         >
           <h2
             className="dolan-sb-hero-title"
-            style={{ margin: 0, fontSize: "24px", fontWeight: 800, color: "#0f172a" }}
+            style={{
+              margin: 0,
+              fontSize: isMobile ? "21px" : "24px",
+              fontWeight: 800,
+              color: "#0f172a",
+            }}
           >
             Selamat datang, siap main?
           </h2>
@@ -822,7 +972,12 @@ export default function SmartboardView({
 
           <h3
             className="dolan-sb-subhead"
-            style={{ margin: "18px 0 12px", fontSize: "15px", fontWeight: 700, color: "#1e293b" }}
+            style={{
+              margin: "18px 0 12px",
+              fontSize: "15px",
+              fontWeight: 700,
+              color: "#1e293b",
+            }}
           >
             Sesi siap dimainkan
           </h3>
@@ -837,38 +992,66 @@ export default function SmartboardView({
                 className="dolan-sb-session-card"
                 style={{
                   display: "flex",
-                  alignItems: "center",
+                  flexDirection: isMobile ? "column" : "row",
+                  alignItems: isMobile ? "stretch" : "center",
                   justifyContent: "space-between",
-                  gap: "14px",
+                  gap: "12px",
                   padding: "14px 16px",
                   border: "1px solid #e2e8f0",
                   borderRadius: "14px",
                   background: "#f8fafc",
+                  minWidth: 0,
                 }}
               >
-                <span
-                  className={`dolan-sb-ses-badge tone-${ses.tone}`}
+                <div
                   style={{
-                    display: "inline-flex",
+                    display: "flex",
                     alignItems: "center",
-                    justifyContent: "center",
-                    width: "42px",
-                    height: "42px",
-                    minWidth: "42px",
-                    borderRadius: "12px",
-                    background: ses.tone === "blue" ? "#2563eb" : "#d97706",
-                    color: "#ffffff",
-                    fontWeight: 800,
+                    gap: "12px",
+                    minWidth: 0,
+                    flex: 1,
                   }}
                 >
-                  {ses.code}
-                </span>
-                <div
-                  className="dolan-sb-ses-info"
-                  style={{ flex: 1, display: "flex", flexDirection: "column", gap: "3px" }}
-                >
-                  <strong style={{ color: "#0f172a", fontSize: "15px" }}>{ses.title}</strong>
-                  <span style={{ color: "#64748b", fontSize: "12.5px" }}>{ses.meta}</span>
+                  <span
+                    className={`dolan-sb-ses-badge tone-${ses.tone}`}
+                    style={{
+                      display: "inline-flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      width: "42px",
+                      height: "42px",
+                      minWidth: "42px",
+                      borderRadius: "12px",
+                      background: ses.tone === "blue" ? "#2563eb" : "#d97706",
+                      color: "#ffffff",
+                      fontWeight: 800,
+                    }}
+                  >
+                    {ses.code}
+                  </span>
+                  <div
+                    className="dolan-sb-ses-info"
+                    style={{
+                      flex: 1,
+                      display: "flex",
+                      flexDirection: "column",
+                      gap: "3px",
+                      minWidth: 0,
+                    }}
+                  >
+                    <strong style={{ color: "#0f172a", fontSize: "15px" }}>
+                      {ses.title}
+                    </strong>
+                    <span
+                      style={{
+                        color: "#64748b",
+                        fontSize: "12.5px",
+                        lineHeight: 1.4,
+                      }}
+                    >
+                      {ses.meta}
+                    </span>
+                  </div>
                 </div>
                 <button
                   type="button"
@@ -881,7 +1064,8 @@ export default function SmartboardView({
                     color: "#ffffff",
                     fontWeight: 600,
                     cursor: "pointer",
-                    whiteSpace: "nowrap",
+                    width: isMobile ? "100%" : "auto",
+                    whiteSpace: isMobile ? "normal" : "nowrap",
                   }}
                   onClick={() => handleOpenScreen(ses)}
                 >
@@ -894,7 +1078,12 @@ export default function SmartboardView({
 
         <aside
           className="dolan-sb-home-side"
-          style={{ display: "flex", flexDirection: "column", gap: "14px" }}
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            gap: "14px",
+            minWidth: 0,
+          }}
         >
           <div
             className="dolan-sb-dark-card"
@@ -1004,7 +1193,12 @@ export default function SmartboardView({
           >
             <h3
               className="dolan-sb-history-title"
-              style={{ margin: "0 0 10px", fontSize: "15px", fontWeight: 700, color: "#ffffff" }}
+              style={{
+                margin: "0 0 10px",
+                fontSize: "15px",
+                fontWeight: 700,
+                color: "#ffffff",
+              }}
             >
               Riwayat sesi
             </h3>
