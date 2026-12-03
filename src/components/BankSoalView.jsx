@@ -10,10 +10,12 @@ export default function BankSoalView({
   const [bloomFilter, setBloomFilter] = useState("ALL");
 
   const filteredQuestions = questions.filter((q) => {
+    const query = search.trim().toLowerCase();
     const matchText =
-      q.question.toLowerCase().includes(search.toLowerCase()) ||
-      q.chapter.toLowerCase().includes(search.toLowerCase()) ||
-      q.subject.toLowerCase().includes(search.toLowerCase());
+      !query ||
+      (q.question || "").toLowerCase().includes(query) ||
+      (q.chapter || "").toLowerCase().includes(query) ||
+      (q.subject || "").toLowerCase().includes(query);
     const matchBloom = bloomFilter === "ALL" || q.bloom === bloomFilter;
     return matchText && matchBloom;
   });
@@ -26,7 +28,11 @@ export default function BankSoalView({
           <p>Kelola soal per bab, level Bloom, durasi, dan kunci jawaban.</p>
         </div>
         <div className="toolbar-actions">
-          <button type="button" className="btn-ghost" onClick={onResetDefault}>
+          <button
+            type="button"
+            className="btn-ghost"
+            onClick={onResetDefault}
+          >
             Reset contoh
           </button>
           <button
@@ -68,9 +74,16 @@ export default function BankSoalView({
       </div>
 
       {filteredQuestions.length === 0 ? (
-        <p className="empty-state">
-          Belum ada soal yang cocok dengan pencarian atau filter.
-        </p>
+        <div className="empty-state">
+          <p>Belum ada soal yang cocok dengan pencarian atau filter.</p>
+          <button
+            type="button"
+            className="btn-blue"
+            onClick={onGoTambahSoal}
+          >
+            + Tambah soal baru
+          </button>
+        </div>
       ) : (
         <div className="question-list">
           {filteredQuestions.map((q, idx) => (
@@ -99,7 +112,7 @@ export default function BankSoalView({
               <h3>{q.question}</h3>
 
               <div className="q-options">
-                {Object.entries(q.options).map(([optKey, optVal]) => (
+                {Object.entries(q.options || {}).map(([optKey, optVal]) => (
                   <span
                     key={optKey}
                     className={q.answer === optKey ? "opt correct" : "opt"}

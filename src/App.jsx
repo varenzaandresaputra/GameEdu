@@ -120,13 +120,6 @@ export default function App() {
           <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
             <button
               type="button"
-              className="btn-blue"
-              onClick={() => setActiveMenu("tambah-soal")}
-            >
-              + Tambah soal
-            </button>
-            <button
-              type="button"
               className="auth-secondary-btn"
               onClick={handleLogout}
             >
@@ -165,6 +158,15 @@ export default function App() {
           <TambahSoalForm
             onAddQuestion={handleAddQuestion}
             onCancel={() => setActiveMenu("bank-soal")}
+          />
+        )}
+
+        {activeMenu === "sesi-game" && (
+          <SmartboardView
+            sessions={sessions}
+            history={sessionHistory}
+            activeClass={activeClass}
+            onOpenGame={() => setActiveMenu("territory-grid")}
           />
         )}
 
