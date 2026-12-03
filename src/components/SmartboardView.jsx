@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import "./SmartboardView.css";
+
 
 const SMARTBOARD_SESSIONS = [
   {
