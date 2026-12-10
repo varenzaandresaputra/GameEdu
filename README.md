@@ -1,4 +1,4 @@
-# EduQuest
+# GameEdu
 
 Aplikasi web berbasis React untuk kebutuhan **Dashboard Guru**, **Tambah Soal**, **Bank Soal**, serta simulasi **Smartboard**, **Perebutan Zona**, dan **Mobile** pada rombel **XII MIPA 1** (Tim Garuda, Rajawali, Elang, dan Merpati).
 
